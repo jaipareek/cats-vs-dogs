@@ -1,0 +1,29 @@
+
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: cats-vs-dogs-cronjob
+
+spec:
+  schedule: "*/5 * * * *"
+
+  concurrencyPolicy: Forbid
+
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+
+          containers:
+            - name: maintenance-task
+              image: cats-vs-dogs:v2
+              imagePullPolicy: Never
+
+              command: ["node", "-e"]
+              args:
+                - "console.log('Cats vs Dogs: Scheduled maintenance completed successfully');"

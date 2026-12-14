@@ -1,0 +1,27 @@
+
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: cats-vs-dogs-job
+
+spec:
+  completions: 1
+  backoffLimit: 2
+
+  template:
+    metadata:
+      labels:
+        app: cats-vs-dogs-job
+
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: background-task
+          image: cats-vs-dogs:v2
+          imagePullPolicy: Never
+
+          command: ["node", "-e"]
+          args:
+            - "console.log('Cats vs Dogs: One-time background task completed successfully');"
